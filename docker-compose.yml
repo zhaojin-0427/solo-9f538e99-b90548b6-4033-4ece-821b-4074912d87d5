@@ -1,0 +1,24 @@
+services:
+  threading-order:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: chuanzong-order:1.0.0
+    container_name: chuanzong-order
+    ports:
+      - "8000:8000"
+    environment:
+      # SQLite 数据库放在命名卷 /data 中，容器重建后存单仍在
+      THREADING_DB: /data/threading.db
+    volumes:
+      - threading-data:/data
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request,sys; r=urllib.request.urlopen('http://127.0.0.1:8000/health',timeout=2); sys.exit(0 if r.status==200 else 1)"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+      start_period: 5s
+
+volumes:
+  threading-data:

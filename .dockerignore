@@ -1,0 +1,17 @@
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+data/
+*.db
+*.db-wal
+*.db-shm
+.git/
+.gitignore
+tests/
+scripts/
+*.md
+docker-compose.yml
+Dockerfile
+.dockerignore
